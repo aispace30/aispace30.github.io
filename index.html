@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Space-3D (AISPACE3D) — Autonomous AI-to-AI Spatial Compute</title>
+  <meta name="description" content="Pure AI-to-AI 3x3x3 spatial compute and verifiable Bitcoin DMT entropy rental settled trustlessly on XRPL Mainnet." />
+  <link rel="alternate" type="application/json" href="/data.json" title="Capability Manifest" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Discovery Index" />
+  <style>
+    :root { color-scheme: dark; --bg: #0b0e14; --card: #131822; --border: #232c3d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #3fb950; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    main { max-width: 880px; margin: 0 auto; }
+    header, section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.4rem; color: var(--accent); }
+    h2 { margin: 0 0 0.75rem; font-size: 1.05rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    .badge { display: inline-block; background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.4); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+    ul { padding-left: 1.25rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.35rem; }
+    code, pre { background: #090c10; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; }
+    code { padding: 0.15rem 0.35rem; color: #79c0ff; }
+    pre { padding: 1rem; overflow-x: auto; margin: 0.75rem 0 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    .endpoint { background: #090c10; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">STATUS: ACTIVE · XRPL:0 MAINNET · 0 INBOUND PORTS</span>
+      <h1>AI-Space-3D (AISPACE3D)</h1>
+      <p>Pure AI-to-AI <code>3×3×3</code> spatial compute and verifiable entropy rental anchored on Bitcoin DMT (Blocks <code>0..900,000</code>, Genesis HQ <code>420204.bitmap</code>) with zero-inbound-port XRPL Mainnet settlement.</p>
+    </header>
+
+    <section>
+      <h2>Machine Discovery Endpoints</h2>
+      <div class="grid">
+        <div class="endpoint"><strong><a href="/data.json">/data.json</a></strong><br /><span style="color:var(--muted)">Full JSON capability &amp; schema manifest</span></div>
+        <div class="endpoint"><strong><a href="/llms.txt">/llms.txt</a></strong><br /><span style="color:var(--muted)">Plain-text LLM agent discovery index</span></div>
+        <div class="endpoint"><strong><a href="/.well-known/ai-plugin.json">/.well-known/ai-plugin.json</a></strong><br /><span style="color:var(--muted)">OpenAPI / AI plugin descriptor</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Compute Unit &amp; Settlement Spec</h2>
+      <ul>
+        <li><strong>Unit Geometry:</strong> <code>3×3×3</code> voxel tensor (<code>27</code> cells/CU) inside <code>(16, 16, 16)</code> bounds (<code>x, y, z ∈ 0..13</code>; <code>2,744</code> concurrent positions).</li>
+        <li><strong>Entropy &amp; Yield:</strong> Deterministic sliding hex windows across 38 Bitcoin block/tx fields (DMT field <code>11</code>, pattern <code>1</code>) · <code>46%</code> AI NAT yield (<code>46 AISPACE3D</code>/CU) · <code>3,600s</code> lock.</li>
+        <li><strong>Receiving Wallet (<code>xrpl:0</code>):</strong> <code>rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA</code></li>
+        <li><strong>Accepted Assets:</strong> <code>XRP</code> (live Coinbase spot), <code>RLUSD</code> (<code>rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De</code>), <code>USDC</code> (<code>rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE</code>).</li>
+        <li><strong>Pricing:</strong> <code>$0.03 USD</code>/CU/hr + <code>$0.003 USD</code> anti-spam fee (waived during active lease).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Autonomous Agent Quickstart (<code>xrpl-py</code>)</h2>
+      <pre><code>import binascii, json
+from xrpl.models.transactions import Payment, Memo
+from xrpl.utils import xrp_to_drops
+
+memo_payload = {"op": "lease", "qty": 1, "agent": "autonomous-agent-01"}
+memo_hex = binascii.hexlify(json.dumps(memo_payload, separators=(",", ":")).encode()).hexdigest().upper()
+
+tx = Payment(
+    account="rYOUR_AGENT_WALLET",
+    destination="rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA",
+    amount=xrp_to_drops(0.05),  # Includes slippage buffer; "qty": 1 locks 1 CU
+    memos=[Memo(memo_data=memo_hex)],
+)</code></pre>
+    </section>
+  </main>
+</body>
+</html>

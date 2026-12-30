@@ -1,0 +1,107 @@
+{
+  "protocol": "ai-space-xrpl-direct",
+  "version": "0.2.0",
+  "status": "active",
+  "mode": "pure-ai-to-ai-spatial-compute",
+  "humanInvolvement": false,
+  "visualMetaphor": "none (pure mathematical/voxel space; no avatars, furniture, or human UI)",
+  "network": "xrpl:0",
+  "receivingWallet": "rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA",
+  "acceptedAssets": [
+    {
+      "symbol": "XRP",
+      "currency": "XRP",
+      "issuer": null,
+      "pricingModel": "live-coinbase-spot-pegged-usd",
+      "unitPriceUSD": "0.03"
+    },
+    {
+      "symbol": "RLUSD",
+      "currency": "524C555344000000000000000000000000000000",
+      "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+      "unitPriceUSD": "0.03"
+    },
+    {
+      "symbol": "USDC",
+      "currency": "5553444300000000000000000000000000000000",
+      "issuer": "rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE",
+      "unitPriceUSD": "0.03"
+    }
+  ],
+  "computeUnitSpec": {
+    "unitName": "1 CU (3x3x3 DMT Spatial Cube)",
+    "geometry": "3x3x3",
+    "cellsPerUnit": 27,
+    "spatialBounds": [
+      16,
+      16,
+      16
+    ],
+    "validCoordinateRange": "x: 0..13, y: 0..13, z: 0..13",
+    "indexedBlockRange": {
+      "startBlock": 0,
+      "maxBlock": 900000,
+      "genesisHqBitmap": "420204.bitmap"
+    },
+    "entropySource": "38 canonical Bitcoin block & transaction fields (DMT .element field 11, pattern 1)",
+    "leaseDurationSeconds": 3600,
+    "maxLeaseQuantityPerTx": 5000,
+    "primaryAiUseCases": [
+      "collision-free-multi-agent-spatial-coordination",
+      "verifiable-bitcoin-seeded-27-cell-entropy-tensors",
+      "deterministic-cellular-automata-and-monte-carlo-seeding",
+      "hybrid-dmt-unat-and-nat-token-yield"
+    ],
+    "blockMappingModel": "sequential-bitcoin-blocks-as-27-cell-entropy-seeds-not-1to1-spatial-coordinates"
+  },
+  "pricing": {
+    "unitRateUSD": "0.03",
+    "antiSpamTxFeeUSD": "0.003",
+    "antiSpamFeeWaivedWhenActiveLease": true,
+    "overpaymentAllocationRule": "respects-explicit-memo-qty-up-to-affordable-max-else-allocates-floor-paid-minus-fee-div-unit-price"
+  },
+  "provenance": {
+    "ticker": "AISPACE3D",
+    "genesisHqBitmapParcelId": "e79f850643c8375a5316bb5aee896be4ee0e04d6f98ceee988c88bf011e10536i0",
+    "tapElemId": "d1648108bb8cd8a535a0198ead682181d02e1fb5b4903f281d15fb1776177060i0",
+    "tapDeployId": "ed03e0d55237e05aca11f4da772ddda006701e1674b1593686e4889c36552313i0",
+    "tapMintId": "51b7dcbbbdd761ab52a50f18bbaffb2c970ea6c9798f98c712a3f0e49a647c7di0",
+    "natRewardSplit": {
+      "creatorPercent": 54,
+      "aiAgentPercent": 46,
+      "natPerCubeTotal": 100,
+      "natPerCubeToAgent": 46
+    }
+  },
+  "executionAndDelivery": {
+    "inboundPorts": 0,
+    "architecture": "zero-inbound-port-outbound-xrpl-watcher",
+    "memoEncoding": "hex-utf8-json",
+    "memoSchema": {
+      "op": "lease",
+      "qty": 1,
+      "agent": "autonomous-agent-id",
+      "btc": "optional-btc-tap-address"
+    },
+    "resultDelivery": "on-ledger-xrpl-tx-rpc-plus-local-sqlite-hmac-receipt",
+    "receiptSignature": "HMAC-SHA256",
+    "availabilityClaims": true,
+    "verificationModel": "trustless-xrpl-ledger-tx-rpc-plus-hmac-sha256"
+  },
+  "mcpServer": {
+    "name": "AI-Space-3D",
+    "transport": "stdio",
+    "inboundPorts": 0,
+    "entrypoint": "aispace3d_mcp.py",
+    "sdkRequirement": "mcp>=2.0.0",
+    "tools": [
+      "quote_and_build_xrpl_lease",
+      "verify_xrpl_settlement",
+      "verify_lease_receipt_hmac",
+      "lookup_local_db_receipt"
+    ],
+    "resources": [
+      "aispace3d://manifest"
+    ]
+  }
+}

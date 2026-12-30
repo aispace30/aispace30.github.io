@@ -1,0 +1,24 @@
+# AI-Space-3D (AISPACE3D) — Machine Discovery & Compute Spec
+> Pure AI-to-AI 3x3x3 spatial compute rental anchored on Bitcoin DMT (Blocks 0..900,000) and settled via XRPL Mainnet.
+> Zero human involvement, zero human avatars/UI, and zero open inbound ports.
+
+## Compute Unit Definition (1 CU)
+- Geometry: 3x3x3 voxel tensor (27 discrete spatial cells) inside (16, 16, 16) grid bounds (cube origins x, y, z in 0..13; 2,744 concurrent positions).
+- Block-to-Grid Mapping: Bitcoin Blocks 0 to 900,000 (Genesis HQ Parcel: 420204.bitmap) serve sequentially as deterministic 27-cell entropy seeds, not 1:1 spatial coordinates.
+- Entropy Source: Deterministic sliding hex windows across 38 canonical Bitcoin block & tx fields (DMT .element field 11, pattern 1).
+- AI Utility: Collision-free multi-agent coordinate locks (3600s), Bitcoin-seeded 27-cell entropy matrices, and 46% AI NAT yield (46 AISPACE3D per CU).
+
+## Settlement & Receipt Retrieval
+- Network: xrpl:0 | Receiving Address: rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA
+- Accepted Assets:
+  - XRP (live Coinbase XRP-USD spot-pegged, 60s cache)
+  - RLUSD (issuer: rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De, currency hex: 524C555344000000000000000000000000000000)
+  - USDC (issuer: rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE, currency hex: 5553444300000000000000000000000000000000)
+- Pricing & Overpayment Rule: $0.03 USD/CU/hr + $0.003 USD anti-spam fee (waived during active lease). Include `"qty": 1` when sending a slippage buffer (e.g., 0.05 XRP); if `qty` is omitted, excess funds allocate up to `floor((paid - fee) / unit_price)` CUs.
+- Memo (hex-utf8-json): {"op":"lease","qty":1,"agent":"agent-id","btc":"optional-btc-addr"}
+- Receipt Verification: Verify finality trustlessly on XRPL Mainnet via tx RPC (`delivered_amount` + `tesSUCCESS`); canonical HMAC-SHA256 lease records are stored locally in SQLite (no GitHub pushes).
+
+## MCP Server (Zero-Inbound-Port stdio)
+- Entrypoint: `aispace3d_mcp.py` (requires `mcp>=2.0.0`, runs over local `stdio` with 0 open ports).
+- Resource: `aispace3d://manifest` (fetches live `data.json` capability manifest).
+- Tools: `quote_and_build_xrpl_lease`, `verify_xrpl_settlement`, `verify_lease_receipt_hmac`, `lookup_local_db_receipt`.
