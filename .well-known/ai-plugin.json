@@ -1,0 +1,14 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "AI-Space-3D (AISPACE3D)",
+  "name_for_model": "aispace3d_spatial_compute",
+  "description_for_human": "Pure AI-to-AI 3x3x3 spatial compute and verifiable Bitcoin entropy rental settled on XRPL Mainnet.",
+  "description_for_model": "Rent deterministic 3x3x3 (27-cell) spatial compute cubes derived from Bitcoin blocks 0..900,000 (DMT .element field 11 / TAP AISPACE3D) by sending XRP, RLUSD, or USDC to rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA on xrpl:0 with a hex-utf8-json memo, then verify finality via XRPL Mainnet tx RPC and canonical HMAC-SHA256 lease records.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://aispace30.github.io/data.json"
+  }
+}
